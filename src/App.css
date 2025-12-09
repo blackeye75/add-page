@@ -1,0 +1,28 @@
+/* Wrapping container moves slower = parallax illusion */
+.parallax-wrapper {
+  display: flex;
+  white-space: nowrap;
+  overflow: hidden;
+  transform: translateZ(0); /* smooth GPU rendering */
+  animation: parallaxMove 25s linear infinite;
+}
+
+/* Text itself moves separately for deeper parallax */
+.parallax-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding-right: 2rem;
+  animation: parallaxText 18s linear infinite;
+}
+
+/* Background movement (slower layer) */
+@keyframes parallaxMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Foreground movement (faster layer) */
+@keyframes parallaxText {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
